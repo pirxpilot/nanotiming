@@ -1,9 +1,9 @@
-const assert = require('assert');
+const assert = require('node:assert');
 
 let perf;
 nanotiming.disabled = true;
 try {
-  perf = require('perf_hooks').performance;
+  perf = require('node:perf_hooks').performance;
   nanotiming.disabled = process.env.DISABLE_NANOTIMING || !perf.mark;
 } catch {}
 

@@ -1,5 +1,5 @@
 const scheduler = require('@pirxpilot/nanoscheduler')();
-const assert = require('assert');
+const assert = require('@pirxpilot/nanoassert');
 
 let perf;
 nanotiming.disabled = true;

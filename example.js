@@ -1,7 +1,7 @@
 const nanotiming = require('./index.js');
 
 try {
-  const hooks = require('perf_hooks');
+  const hooks = require('node:perf_hooks');
   const nanot = nanotiming('my-loop'); // Start profiling
 
   let i = 10;
