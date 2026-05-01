@@ -1,17 +1,12 @@
-const assert = require('assert');
+import assert from 'node:assert';
+import { performance as perf } from 'node:perf_hooks';
 
-let perf;
 nanotiming.disabled = true;
 try {
-  perf = require('perf_hooks').performance;
   nanotiming.disabled = process.env.DISABLE_NANOTIMING || !perf.mark;
 } catch {}
 
-module.exports = nanotiming;
-
-function nanotiming(name) {
-  if (typeof window !== 'undefined') return require('./browser.js')(name); // electron suport
-
+export default function nanotiming(name) {
   assert(typeof name === 'string', 'nanotiming: name should be type string');
 
   if (nanotiming.disabled) return noop;

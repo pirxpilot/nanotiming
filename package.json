@@ -6,23 +6,25 @@
     "url": "git+https://github.com/pirxpilot/nanotiming.git"
   },
   "version": "1.0.1",
-  "main": "index.js",
-  "browser": {
-    "./index.js": "./browser.js",
-    "assert": "@pirxpilot/nanoassert"
+  "type": "module",
+  "exports": {
+    ".": {
+      "node": "./index.js",
+      "electron": "./browser.js",
+      "default": "./browser.js"
+    }
   },
   "scripts": {
     "test": "make check"
   },
   "dependencies": {
-    "@pirxpilot/nanoassert": "^1.0.0",
-    "@pirxpilot/nanoscheduler": "^1.0.0"
+    "@pirxpilot/nanoassert": "~2",
+    "@pirxpilot/nanoscheduler": "~2"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.4"
+    "@biomejs/biome": "2.4.13"
   },
   "keywords": [
-    "browser",
     "timing",
     "mark",
     "measure",

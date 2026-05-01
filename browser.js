@@ -1,5 +1,7 @@
-const scheduler = require('@pirxpilot/nanoscheduler')();
-const assert = require('assert');
+import assert from '@pirxpilot/nanoassert';
+import makeScheduler from '@pirxpilot/nanoscheduler';
+
+const scheduler = makeScheduler();
 
 let perf;
 nanotiming.disabled = true;
@@ -8,9 +10,7 @@ try {
   nanotiming.disabled = window.localStorage.DISABLE_NANOTIMING === 'true' || !perf.mark;
 } catch {}
 
-module.exports = nanotiming;
-
-function nanotiming(name) {
+export default function nanotiming(name) {
   assert(typeof name === 'string', 'nanotiming: name should be type string');
 
   if (nanotiming.disabled) return noop;
