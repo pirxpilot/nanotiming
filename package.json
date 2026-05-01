@@ -18,14 +18,13 @@
     "test": "make check"
   },
   "dependencies": {
-    "@pirxpilot/nanoassert": "^1.0.0",
-    "@pirxpilot/nanoscheduler": "^1.0.0"
+    "@pirxpilot/nanoassert": "~2",
+    "@pirxpilot/nanoscheduler": "~2"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.13"
   },
   "keywords": [
-    "browser",
     "timing",
     "mark",
     "measure",
